@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html dir="rtl">
+    
+<head>
+    <meta charset="UTF-8">
+    <title>المصرف التجاري الوطني - نظام الأرشفة الإلكترونية</title>
+
+    <style>
+
+        body{
+            font-family:Tahoma;
+            background:#f4f4f4;
+            text-align:center;
+            margin:0;
+            padding:30px;
+        }
+
+        .logo{
+            width:180px;
+            margin-top:20px;
+        }
+
+        h1{
+            color:#003366;
+            margin-bottom:5px;
+        }
+
+        h2{
+            color:#006633;
+            margin-top:0;
+        }
+
+        .developer{
+            color:#666;
+            font-size:18px;
+            margin-bottom:40px;
+        }
+
+        .btn{
+            display:block;
+            width:350px;
+            margin:15px auto;
+            padding:18px;
+            border-radius:12px;
+            text-decoration:none;
+            color:white;
+            font-size:24px;
+            font-weight:bold;
+        }
+
+        .incoming{
+            background:#0066cc;
+        }
+
+        .outgoing{
+            background:#009933;
+        }
+
+        .employees{
+            background:#cc6600;
+        }
+
+        .audit{
+            background:#8000cc;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <img src="/static/logo.png" class="logo">
+
+    <h1>المصرف التجاري الوطني</h1>
+
+    <h2>نظام الأرشفة الإلكترونية</h2>
+
+<div style="position:fixed; bottom:10px; left:10px; color:gray; font-size:20px;">
+الإصدار 1.0<br>
+© فكرة وتنفيذ : رافع خليفة
+</div>
+
+
+    <a href="/incoming" class="btn incoming">
+        البريد الوارد
+    </a>
+
+    <a href="/outgoing" class="btn outgoing">
+        البريد الصادر
+    </a>
+
+    <a href="/employees" class="btn employees">
+    ملفات الموظفين
+    </a> 
+
+    <a href="/audit" class="btn audit">
+    إدارة المراجعة الداخلية
+    </a>
+
+   
+</body>
+
+<div style="position:absolute; top:20px; left:20px;">
+
+<a href="/logout"
+style="
+background:red;
+color:white;
+padding:10px 20px;
+text-decoration:none;
+border-radius:8px;
+font-weight:bold;
+">
+🚪 تسجيل الخروج
+</a>
+
+</div>
+
+</html>

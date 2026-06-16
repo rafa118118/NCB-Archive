@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<title>التعميمات</title>
+</head>
+
+<body>
+
+<a href="/audit">
+🔙 رجوع
+</a>
+
+<h1>
+التعميمات
+</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="text"
+name="reference_number"
+placeholder="رقم الإشاري">
+
+<input type="text"
+name="subject"
+placeholder="الموضوع">
+
+<input type="file"
+name="attachment">
+
+<button type="submit">
+حفظ
+</button>
+
+</form>
+
+<table border="1" width="100%" style="margin-top:20px; background:white;">
+
+<tr>
+    <th>الإشاري</th>
+    <th>الموضوع</th>
+    <th>المرفق</th>
+    <th>الإجراءات</th>
+</tr>
+
+{% for circular in circulars_list %}
+
+<tr>
+
+    <td>{{ circular[1] }}</td>
+
+    <td>{{ circular[2] }}</td>
+
+    <td>
+        <a href="/uploads/{{ circular[3] }}" target="_blank">
+            📎 فتح
+        </a>
+    </td>
+
+    <td>
+    <a href="/delete_circular/{{ circular[0] }}"
+       onclick="return confirm('هل أنت متأكد من حذف التعميم؟')">
+       🗑️ حذف
+    </a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html dir="rtl">
+
+<div style="margin-bottom:20px;">
+
+<a href="/" style="
+background:#003366;
+color:white;
+padding:10px 20px;
+text-decoration:none;
+border-radius:5px;
+">
+🏦 الرئيسية
+</a>
+
+</div>
+
+<head>
+<meta charset="UTF-8">
+<title>ملفات الموظفين</title>
+
+<style>
+
+body{
+    font-family:Tahoma;
+    background:#f4f4f4;
+    text-align:center;
+    padding:30px;
+}
+
+h1{
+    color:#003366;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.form-box{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px #ccc;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+
+button{
+    background:#cc6600;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>ملفات الموظفين</h1>
+
+<form method="POST" enctype="multipart/form-data">
+<div class="form-box">
+
+<input type="text" name="employee_name" placeholder="اسم الموظف">
+
+<input type="text" name="employee_number" placeholder="الرقم الوظيفي">
+
+<input type="text" name="branch" placeholder="الفرع">
+
+<input type="file" name="attachment">
+
+<button>
+حفظ
+</button>
+
+</div>
+</form>
+</div>
+
+<form method="GET">
+
+<input
+type="text"
+name="search"
+value="{{ search }}"
+placeholder="ابحث بالرقم الوظيفي">
+
+<button type="submit">
+بحث
+</button>
+
+<a href="/employees">
+    عرض الكل
+</a>
+
+</form>
+
+<table border="1" width="100%" style="margin-top:20px; background:white;">
+
+<tr>
+    <th>الاسم</th>
+    <th>الرقم الوظيفي</th>
+    <th>الفرع</th>
+    <th>المرفق</th>
+    <th>الإجراءات</th>
+</tr>
+
+{% for emp in employees_list %}
+
+<tr>
+    <td>{{ emp[1] }}</td>
+    <td>{{ emp[2] }}</td>
+    <td>{{ emp[3] }}</td>
+
+    <td>
+    <a href="/uploads/{{ emp[4] }}" target="_blank">
+        📎 فتح
+    </a>
+</td>
+
+<td>
+    <a href="/delete_employee/{{ emp[0] }}"
+       onclick="return confirm('هل أنت متأكد من حذف ملف الموظف؟')">
+       🗑️ حذف
+    </a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>

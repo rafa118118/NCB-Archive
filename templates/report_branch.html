@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<title>تقارير الفروع</title>
+</head>
+
+<body>
+
+<a href="/reports">🔙 رجوع</a>
+
+<h1>
+تقارير {{ branch_name }}
+</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input
+type="text"
+name="report_number"
+placeholder="رقم التقرير">
+
+<input
+type="text"
+name="subject"
+placeholder="الموضوع">
+
+<input
+type="file"
+name="attachment">
+
+<button type="submit">
+حفظ
+</button>
+
+</form>
+
+<table border="1" width="100%" style="margin-top:20px; background:white;">
+
+<tr>
+    <th>رقم التقرير</th>
+    <th>الموضوع</th>
+    <th>المرفق</th>
+    <th>الإجراءات</th>
+</tr>
+
+{% for report in reports_list %}
+
+<tr>
+
+    <td>{{ report[1] }}</td>
+
+    <td>{{ report[2] }}</td>
+
+    <td>
+        <a href="/uploads/{{ report[3] }}" target="_blank">
+            📎 فتح
+        </a>
+    </td>
+
+    <td>
+    <a href="/delete_report/{{ report[0] }}"
+       onclick="return confirm('هل أنت متأكد من حذف التقرير؟')">
+       🗑️ حذف
+    </a>
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

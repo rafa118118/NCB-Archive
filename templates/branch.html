@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html dir="rtl">
+
+<div style="margin-bottom:20px;">
+
+<a href="/" style="
+background:#003366;
+color:white;
+padding:10px 20px;
+text-decoration:none;
+border-radius:5px;
+">
+🏦 الرئيسية
+</a>
+
+</div>
+
+<head>
+<meta charset="UTF-8">
+<title>البريد الوارد</title>
+
+<style>
+body{
+    font-family:Tahoma;
+    background:#f4f4f4;
+    margin:0;
+    padding:30px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#003366;
+}
+
+.form-box{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px #ccc;
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#0066cc;
+    color:white;
+    border:none;
+    padding:12px 30px;
+    margin-top:20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+table{
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+}
+
+th{
+    background:#003366;
+    color:white;
+    padding:10px;
+}
+
+td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+{{ page_title }} - {{ branch_name }}
+</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="form-box">
+
+<label>رقم الإشاري</label>
+<input type="text" name="reference_number">
+
+<label>
+{% if page_title == "البريد الصادر" %}
+المرسل لها
+{% else %}
+الجهة المرسلة
+{% endif %}
+</label>
+<input type="text" name="sender">
+
+<label>الموضوع</label>
+<input type="text" name="subject">
+
+<label>الملاحظات</label>
+<textarea name="notes" rows="4"></textarea>
+
+<label>المرفق</label>
+<input type="file" name="attachment">
+
+<button type="submit">
+حفظ
+</button>
+
+</div>
+
+</form>
+
+<table>
+
+<tr>
+<th>رقم الإشاري</th>
+<th>التاريخ</th>
+<th>
+{% if page_title == "البريد الصادر" %}
+المرسل لها
+{% else %}
+الجهة المرسلة
+{% endif %}
+</th>
+<th>الموضوع</th>
+<th>المرفق</th>
+<th>الإجراءات</th>
+</tr>
+
+{% for mail in mails %}
+
+<tr>
+<td>{{ mail[1] }}</td>
+<td>{{ mail[2] }}</td>
+<td>{{ mail[3] }}</td>
+<td>{{ mail[4] }}</td>
+
+<td>
+<a href="/uploads/{{ mail[5] }}" target="_blank">
+📎 فتح
+</a>
+</td>
+
+<td>
+<a href="{{ delete_url }}/{{ mail[0] }}"
+onclick="return confirm('هل أنت متأكد من حذف هذه المراسلة؟')">
+🗑️ حذف
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+</td>
+
+</tr>
+
